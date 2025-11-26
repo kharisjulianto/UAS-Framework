@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     @@include("partials/title-meta.html", {"sub-title": "Login"})
+
+     @@include("partials/head-css.html")
+
+</head>
+
+<body class="authentication-bg">
+     <div class="account-pages py-5">
+          <div class="container">
+              <div class="row justify-content-center">
+                  <div class="col-md-6 col-lg-5">
+                      <div class="card border-0 shadow-lg">
+                          <div class="card-body p-5">
+                              <div class="text-center">
+                                   <div class="mx-auto mb-4 text-center auth-logo">
+                                        <a href="index.html" class="logo-dark">
+                                             <img src="assets/images/logo-light.svg" height="32" alt="logo dark">
+                                        </a>
+
+                                        <a href="index.html" class="logo-light">
+                                             <img src="assets/images/logo-dark.svg" height="28" alt="logo light">
+                                        </a>
+                                   </div>
+                                  <h4 class="fw-bold text-primary mb-2">Library Management System</h4>
+                                  <p class="text-muted">Sign in to your account to continue</p>
+                              </div>
+                              <form id="loginForm" class="mt-4">
+                                  <div class="mb-3">
+                                      <label for="username" class="form-label fw-medium">Username</label>
+                                      <input type="text" class="form-control form-control-lg" id="username" name="username" placeholder="Enter your username" required>
+                                  </div>
+                                  <div class="mb-3">
+                                      <label for="password" class="form-label fw-medium">Password</label>
+                                      <input type="password" class="form-control form-control-lg" id="password" name="password" placeholder="Enter your password" required>
+                                  </div>
+                                  <div class="d-grid">
+                                      <button class="btn btn-primary btn-lg fw-medium" type="submit">Sign In</button>
+                                  </div>
+                              </form>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+
+
+     @@include("partials/vendor-scripts.html")
+
+    <!-- Login page logic -->
+    <script>
+        // Simple redirect if already authenticated
+        // Token validation happens on dashboard, not here to avoid loop
+        if (typeof AUTH !== 'undefined' && AUTH.isAuthenticated()) {
+            window.location.replace('index.html');
+        }
+
+        // Attach login handler
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('loginForm');
+            if (form) {
+                form.addEventListener('submit', function(event) {
+                    AUTH.handleLogin(event, api);
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>

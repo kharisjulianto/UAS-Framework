@@ -1,0 +1,78 @@
+// Custom Color Palette for Library Mini UI
+// Source: contract_doc/color_pallete.txt
+
+// SCSS Color Variables
+$ochre: #CF752Aff;
+$pitch-black: #0C0808ff;
+$eggshell: #EDEAD9ff;
+$espresso: #532B1Cff;
+$dark-walnut: #582107ff;
+$brandy: #7E3510ff;
+$pale-oak: #D0BBA2ff;
+$faded-copper: #91745Dff;
+
+// Application Color Mapping (for use in custom components)
+$primary-color: $ochre;
+$secondary-color: $espresso;
+$background-color: $eggshell;
+$text-dark: $pitch-black;
+$accent-color: $brandy;
+$border-color: $pale-oak;
+$muted-color: $faded-copper;
+
+// CSS Custom Properties for runtime usage
+:root {
+  --library-ochre: #{$ochre};
+  --library-pitch-black: #{$pitch-black};
+  --library-eggshell: #{$eggshell};
+  --library-espresso: #{$espresso};
+  --library-dark-walnut: #{$dark-walnut};
+  --library-brandy: #{$brandy};
+  --library-pale-oak: #{$pale-oak};
+  --library-faded-copper: #{$faded-copper};
+
+  // Override Bootstrap theme colors with custom palette
+  --bs-primary: #{$ochre};
+  --bs-primary-rgb: 207, 117, 42;
+  --bs-secondary: #{$espresso};
+  --bs-secondary-rgb: 83, 43, 28;
+  --bs-success: #{$brandy};
+  --bs-success-rgb: 126, 53, 16;
+  --bs-info: #{$pale-oak};
+  --bs-info-rgb: 208, 187, 162;
+  --bs-warning: #{$faded-copper};
+  --bs-warning-rgb: 145, 116, 93;
+  --bs-danger: #{$espresso};
+  --bs-danger-rgb: 83, 43, 28;
+  --bs-light: #{$eggshell};
+  --bs-light-rgb: 237, 234, 217;
+  --bs-dark: #{$pitch-black};
+  --bs-dark-rgb: 12, 8, 8;
+}
+
+// Apply custom colors to specific components
+.btn-primary {
+  background-color: $ochre !important;
+  border-color: $ochre !important;
+
+  &:hover {
+    background-color: darken($ochre, 10%) !important;
+    border-color: darken($ochre, 10%) !important;
+  }
+}
+
+.badge-primary {
+  background-color: $ochre !important;
+}
+
+.text-primary {
+  color: $ochre !important;
+}
+
+.bg-primary {
+  background-color: $ochre !important;
+}
+
+.border-primary {
+  border-color: $ochre !important;
+}
